@@ -1,0 +1,16 @@
+{
+  "name": "youdaonote-pull-node",
+  "version": "1.0.0",
+  "description": "Node.js rewrite of the youdaonote-pull utility",
+  "type": "commonjs",
+  "main": "src/pull.js",
+  "scripts": {
+    "start": "node src/pull.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.0",
+    "axios": "^1.6.8",
+    "form-data": "^4.0.0",
+    "turndown": "^7.1.2"
+  }
+}
