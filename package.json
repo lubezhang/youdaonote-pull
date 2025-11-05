@@ -1,5 +1,5 @@
 {
-  "name": "youdaonote-pull-node",
+  "name": "youdaonote-pull",
   "version": "1.0.0",
   "description": "Node.js rewrite of the youdaonote-pull utility",
   "type": "commonjs",
