@@ -171,7 +171,7 @@ class ImagePull {
 
     try {
       await fs.promises.writeFile(localFilePath, response.data);
-      await logger.info(`已将${fileType}「${url}」转换为「${localFilePath}」`);
+      // await logger.info(`已将${fileType}「${url}」转换为「${localFilePath}」`);
     } catch (error) {
       await logger.info(`${url} ${fileType}有误！`);
       return "";
@@ -231,11 +231,11 @@ class ImageUpload {
 
     const resJson = res.data || {};
     if (resJson.success) {
-      await logger.info(`已将图片「${imageUrl}」转换为「${resJson.data.url}」`);
+      // await logger.info(`已将图片「${imageUrl}」转换为「${resJson.data.url}」`);
       return { url: resJson.data.url, error: "" };
     }
     if (resJson.code === "image_repeated") {
-      await logger.info(`已将图片「${imageUrl}」转换为「${resJson.images}」`);
+      // await logger.info(`已将图片「${imageUrl}」转换为「${resJson.images}」`);
       return { url: resJson.images, error: "" };
     }
     if (resJson.code === "flood") {

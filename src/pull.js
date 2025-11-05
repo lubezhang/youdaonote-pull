@@ -208,7 +208,8 @@ class YoudaoNotePull {
 
     const { fileType, buffer } = await this._judgeType(fileId, extLower);
     const localFilePath =
-      fileType !== FileType.OTHER
+      // fileType !== FileType.OTHER
+      fileType !== '1'
         ? path
             .join(
               localDir,
@@ -235,11 +236,14 @@ class YoudaoNotePull {
         extLower,
         buffer
       );
-      await logger.info(
-        `${fileAction.valueOf()}「${localFilePath}」${
-          fileType !== FileType.OTHER ? `，云笔记原格式为 ${fileType}` : ""
-        }`
-      );
+      if (fileType === FileType.OTHER){
+        await logger.info(
+          `${fileAction.valueOf()}「${localFilePath}」${
+            fileType !== FileType.OTHER ? `，云笔记原格式为 ${fileType}` : ""
+          }`
+        );
+
+      }
       await this._setFileTimes(localFilePath, createTime, modifyTime);
     } catch (error) {
       await logger.info(
@@ -273,14 +277,19 @@ class YoudaoNotePull {
         await logger.info(
           "此 note 笔记应该为 17 年以前新建，格式为 html，将转换为 Markdown ..."
         );
-        try {
-          await YoudaoNoteConvert.covertHtmlToMarkdown(filePath);
-        } catch (htmlErr) {
-          await logger.info(`note 笔记转换 MarkDown 失败，将跳过 ${htmlErr}`);
-        }
+
       }
     } else if (fileType === FileType.JSON) {
       await YoudaoNoteConvert.covertJsonToMarkdown(filePath);
+    } else if (fileType === FileType.OTHER) {
+      try {
+          await YoudaoNoteConvert.covertHtmlToMarkdown(filePath);
+          await logger.info(
+            `note 笔记转换 MarkDown 成功，文件路径为 ${localFilePath}`
+          );
+        } catch (htmlErr) {
+          await logger.info(`note 笔记转换 MarkDown 失败，将跳过 ${htmlErr}`);
+        }
     }
 
     if (fileType !== FileType.OTHER || youdaoFileSuffix === MARKDOWN_SUFFIX) {
